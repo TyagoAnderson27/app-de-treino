@@ -1,0 +1,14 @@
+{
+  "name": "Treino TF · Ficha de Musculação",
+  "short_name": "Treino",
+  "description": "Divisão de treino semanal, cronômetro de descanso, IMC, medidas e evolução.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

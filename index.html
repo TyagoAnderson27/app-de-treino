@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treino TF · Ficha de Musculação</title>
+<meta name="description" content="Divisão de treino semanal, cronômetro de descanso, IMC, medidas e histórico de evolução.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!-- O manifest só é ligado quando o app roda num servidor (GitHub Pages, Hostinger, localhost).
+     Aberto direto do arquivo (file://), o Chrome bloqueia e mostra erro no console. -->
+<script>if (location.protocol.startsWith('http')) document.write('<link rel="manifest" href="manifest.webmanifest">');</script>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="abertura" role="status" aria-label="Carregando">
+  <div class="logo-ab"><img src="img/logo-tf.webp" alt="Tiago Ferreira · Soluções em Tecnologia"></div>
+  <div class="carga"><i></i></div>
+  <div class="frase">Preparando seu treino…</div>
+</div>
+<div id="app"></div>
+<div id="crono" role="timer" aria-live="polite"></div>
+<aside id="gaveta" aria-label="Menu" aria-hidden="true"></aside>
+<div id="veu"></div>
+<div id="folha" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status"></div>
+
+<script src="exercicios.js"></script>
+<script src="dados.js"></script>
+<script src="banco.js"></script>
+<script src="app.js"></script>
+<script src="abertura.js"></script>
+</body>
+</html>
