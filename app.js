@@ -281,9 +281,16 @@ function telaBiblioteca() {
     <div class="busca">${ic('busca', 20)}<input id="busca" placeholder="Buscar exercício ou músculo" value="${esc(busca)}" autocomplete="off"></div>
     <div class="chips">${['Todos', ...GRUPOS].map(g => `<button class="${filtroG === g ? 'on' : ''}" data-grupo="${g}">${g}</button>`).join('')}</div>
     <div class="grade" id="grade">${grade(l)}</div>${credito()}`;
+  centraChip($('.chips'));
 }
 // Busca sem diferenciar acentos nem maiúsculas ("elevacao" acha "Elevação").
 const semAcento = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function centraChip(faixa, suave) {
+  const on = faixa.querySelector('button.on'); if (!on) return;
+  const f = faixa.getBoundingClientRect(), b = on.getBoundingClientRect();
+  const alvo = faixa.scrollLeft + (b.left - f.left) - (f.width - b.width) / 2;
+  faixa.scrollTo({ left: Math.max(0, alvo), behavior: suave ? 'smooth' : 'auto' });
+}
 const filtraCat = () => { const q = semAcento(busca.trim()); return CAT.filter(e => (filtroG === 'Todos' || e.g === filtroG) && (!q || semAcento(e.n).includes(q) || semAcento(e.g).includes(q))); };
 const grade = l => l.length ? l.map(e => `<button class="gcard" data-gif="${e.id}"><img src="${gif(e.id)}" alt="" loading="lazy"><div><b>${esc(e.n)}</b><span>${e.g}</span></div></button>`).join('') : `<div class="vazio" style="grid-column:1/-1">Nenhum exercício encontrado.</div>`;
 
@@ -567,7 +574,12 @@ document.addEventListener('click', e => {
   if (d.gif) { folhaGif(d.gif); return; }
   if (d.ver) { sub = d.ver; render(); return; }
   if (d.comecar) { comecar(d.comecar); return; }
-  if (d.grupo) { filtroG = d.grupo; telaBiblioteca(); return; }
+  if (d.grupo) {
+    // mantém a faixa de grupos onde estava e centraliza o grupo escolhido
+    const x = $('.chips')?.scrollLeft || 0; filtroG = d.grupo; telaBiblioteca();
+    const faixa = $('.chips'); if (faixa) { faixa.scrollLeft = x; centraChip(faixa, true); }
+    return;
+  }
   if (d.trocar) {
     const [k, pos] = d.trocar.split(':'); const t = treinosDaDivisao().find(x => x.k === k);
     const atual = itensDoTreino(t).find(x => x.fase === 'mus' && x.pos === +pos);

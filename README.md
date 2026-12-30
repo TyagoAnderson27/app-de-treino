@@ -14,12 +14,13 @@ Desenvolvido por Tiago Ferreira · Soluções em Tecnologia.
 | `dados.js` | Objetivos, níveis, divisões semanais, variações de ficha, aquecimento, alongamento e medidas |
 | `banco.js` | Estado salvo no aparelho (`localStorage`, chave `treino-tf-v1`) |
 | `app.js` | Telas, menu, cronômetro de descanso e eventos |
+| `voltar.js` | Botão voltar do celular: volta um passo e só sai com dois toques na tela inicial |
 | `abertura.js` | Preloader com a logo |
 | `sw.js` | Modo offline (subir o número do `CACHE` a cada mudança) |
 | `manifest.webmanifest` | Instalação como app |
 | `img/` | Todas as imagens: `icon.svg`, `logo-tf.webp` e `gifs/` (523 GIFs de musculação em WebP) |
 
-A ordem dos scripts no `index.html` importa: `exercicios.js` → `dados.js` → `banco.js` → `app.js` → `abertura.js`.
+A ordem dos scripts no `index.html` importa: `exercicios.js` → `dados.js` → `banco.js` → `app.js` → `voltar.js` → `abertura.js`.
 
 ## Rodar local
 

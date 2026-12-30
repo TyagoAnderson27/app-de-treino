@@ -1,6 +1,6 @@
 // Guarda os arquivos do app (e os GIFs já vistos) para abrir mesmo sem internet.
-const CACHE = 'treino-tf-v12';
-const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './img/icon.svg', './img/logo-tf.webp', './style.css', './exercicios.js', './dados.js', './banco.js', './app.js', './abertura.js'];
+const CACHE = 'treino-tf-v14';
+const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './img/icon.svg', './img/logo-tf.webp', './style.css', './exercicios.js', './dados.js', './banco.js', './app.js','./voltar.js', './abertura.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)));
